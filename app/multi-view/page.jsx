@@ -2,9 +2,11 @@ import { MultiViewProvider } from "@/components/multiview/multiview-context";
 import { MultiViewWorkspace } from "@/components/multiview/multiview-workspace";
 
 export const metadata = {
-  title: "Multi View Workspace - Watch Multiple Kick & YouTube Streams Together",
-  description: "Assemble and watch up to 6 Kick live streams and YouTube broadcasts simultaneously in Stage View or Equal Grid. Featuring real-time discovery, custom YouTube URL resolution, instant swap, and audio controls.",
+  title: "Multi View — Watch Up to 6 Kick & YouTube Streams",
+  description: "Open StreamView Multi View to watch up to 6 Kick and YouTube live streams side-by-side. Free Stage View, Equal Grid, Solo Audio & instant stream swap.",
   keywords: [
+    "kick multiview",
+    "multi kick stream",
     "Kick multi view workspace",
     "watch Kick and YouTube together",
     "YouTube live multi view",
@@ -19,8 +21,8 @@ export const metadata = {
     canonical: "/multi-view",
   },
   openGraph: {
-    title: "Multi View Workspace - Watch Multiple Kick & YouTube Streams Together",
-    description: "Watch up to 6 Kick live streams and YouTube broadcasts simultaneously with Stage View, instant swap, and official embed players.",
+    title: "Multi View — Watch Up to 6 Kick & YouTube Streams | StreamView",
+    description: "Watch up to 6 Kick live streams and YouTube broadcasts simultaneously with Stage View, 1-click Solo Audio, and official embed players.",
     url: "/multi-view",
     type: "website",
   },

@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>Privacy & Security</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight mb-3">
           Privacy Policy
         </h1>
         <p className="text-sm sm:text-base text-text-secondary leading-relaxed">

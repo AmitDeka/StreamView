@@ -32,7 +32,7 @@ export function StreamGrid() {
             <button
               type="button"
               onClick={() => toggleMaximizeStream(soloStream.id)}
-              className="px-3 py-1 rounded bg-brand-orange text-white font-medium hover:opacity-90 transition-opacity"
+              className="px-3 py-1 rounded bg-brand-orange text-brand-contrast font-semibold hover:opacity-90 transition-opacity"
             >
               Exit Solo Mode
             </button>

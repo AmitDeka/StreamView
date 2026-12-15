@@ -31,7 +31,7 @@ export function HomeFeatures() {
         <h2 className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-gold mb-1.5 sm:mb-2">
           Engineered for Gaming & Roleplay
         </h2>
-        <p className="text-xl xs:text-2xl sm:text-3xl font-extrabold text-white px-2">
+        <p className="text-xl xs:text-2xl sm:text-3xl font-extrabold text-text-primary px-2">
           Everything you need to watch multi-angle action
         </p>
       </div>
@@ -47,7 +47,7 @@ export function HomeFeatures() {
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-surface-elevated border border-border group-hover:border-brand-gold/60 flex items-center justify-center text-brand-gold mb-3 sm:mb-4 transition-colors">
                 <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-1.5 sm:mb-2 group-hover:text-brand-gold transition-colors">
+              <h3 className="text-base sm:text-lg font-bold text-text-primary mb-1.5 sm:mb-2 group-hover:text-brand-gold transition-colors">
                 {feat.title}
               </h3>
               <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">

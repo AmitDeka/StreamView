@@ -21,8 +21,11 @@ const sora = Sora({
 });
 
 export const viewport = {
-  themeColor: "#09070C",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF8FD" },
+    { media: "(prefers-color-scheme: dark)", color: "#13111C" },
+  ],
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -31,32 +34,32 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: `${APP_NAME} - Watch Multiple Kick & YouTube Streams Together | Multi View Workspace`,
+    default: "Kick Multiview & YouTube Multi Stream | StreamView",
     template: `%s | ${APP_NAME}`,
   },
-  description: "Watch multiple Kick live streams and YouTube broadcasts simultaneously in an adaptive multi-view workspace. Built for gaming fans and the Yatra RP community with custom YouTube URLs, instant swap, and official embed players.",
+  description: "Watch up to 6 Kick & YouTube live streams together for free. No login, 1-click Solo Audio, Stage View, custom YouTube links & live Yatra RP discovery.",
   keywords: [
-    "Kick multi stream",
+    "kick multiview",
+    "multi kick stream",
+    "multiview kick",
+    "kick multi view",
+    "multi view kick",
+    "watch multiple kick streams",
     "Kick and YouTube multi view",
     "watch Kick and YouTube together",
     "YouTube live multi view",
     "multistream YouTube and Kick",
-    "Kick multi view",
-    "multi view Kick",
+    "yatrarp",
+    "yatra rp live",
     "Yatra RP live streams",
     "Yatra Roleplay Kick",
     "Yatra RP multi view",
-    "watch multiple Kick streams",
     "Kick multi stream viewer",
     "GTA V RP Kick",
     "Hindi Kick streams",
     "Kick multistream",
     "multistream player",
     "YouTube live viewer",
-    "Hathoda Kick",
-    "Qayzer4 Kick",
-    "Soulcity RP Kick",
-    "Kick stream multi screen",
     "dual stream viewer",
     "multi live stream watch",
   ],
@@ -73,8 +76,8 @@ export const metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: `${APP_NAME} - Watch Multiple Kick & YouTube Streams Together | Multi View Workspace`,
-    description: "Watch multiple Kick live streams and YouTube broadcasts simultaneously in an adaptive multi-view workspace. Dedicated to gaming and the Yatra RP community.",
+    title: "Kick Multiview & YouTube Multi Stream | StreamView",
+    description: "Watch up to 6 Kick & YouTube live streams side-by-side for free. Features Stage View, Equal Grid, 1-click Solo Audio, and live Yatra RP discovery.",
     url: APP_URL,
     siteName: APP_NAME,
     locale: "en_US",
@@ -82,8 +85,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${APP_NAME} - Watch Multiple Kick & YouTube Streams Together`,
-    description: "Discover related Kick streams and YouTube broadcasts, and watch them simultaneously in an adaptive multi-view interface.",
+    title: "Kick Multiview & YouTube Multi Stream | StreamView",
+    description: "Watch up to 6 Kick & YouTube live streams together for free with Stage View, Solo Audio, and real-time discovery.",
     creator: "@AmitDeka",
   },
   robots: {
@@ -117,8 +120,14 @@ export default function RootLayout({ children }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID || GA_TRACKING_ID;
 
   return (
-    <html lang="en" className={`dark ${inter.variable} ${sora.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`dark ${inter.variable} ${sora.variable}`}>
       <head>
+        <script
+          id="theme-init"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem('streamview_theme');var p=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var t=(s==='light'||s==='dark')?s:p;var r=document.documentElement;if(t==='dark'){r.classList.add('dark');r.classList.remove('light');r.style.colorScheme='dark';}else{r.classList.remove('dark');r.classList.add('light');r.style.colorScheme='light';}}catch(e){}})();`,
+          }}
+        />
         <link rel="preconnect" href="https://api.dicebear.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://player.kick.com" />
         <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
@@ -145,7 +154,7 @@ export default function RootLayout({ children }) {
           </>
         )}
       </head>
-      <body className="bg-subtle-grid min-h-screen flex flex-col antialiased selection:bg-brand-orange selection:text-white font-sans">
+      <body className="bg-subtle-grid min-h-screen flex flex-col antialiased selection:bg-brand-gold selection:text-brand-contrast font-sans">
         <Navbar />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />

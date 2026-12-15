@@ -16,6 +16,14 @@ export function Footer() {
         </div>
 
         <div className="flex items-center gap-4 sm:gap-6 text-xs text-text-secondary flex-wrap justify-center sm:justify-end">
+          <Link href="/kick-multiview" className="hover:text-brand-gold transition-colors">
+            Kick Multiview
+          </Link>
+          <span className="text-border">•</span>
+          <Link href="/yatra-rp" className="hover:text-brand-gold transition-colors">
+            Yatra RP
+          </Link>
+          <span className="text-border">•</span>
           <Link href="/how-it-works" className="hover:text-brand-gold transition-colors">
             How It Works
           </Link>
@@ -36,7 +44,7 @@ export function Footer() {
             href="https://github.com/AmitDeka/StreamView"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 hover:text-white transition-colors"
+            className="flex items-center gap-1.5 hover:text-text-primary transition-colors"
             title="GitHub Repository"
           >
             <Github className="w-3.5 h-3.5" />

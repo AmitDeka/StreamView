@@ -93,7 +93,7 @@ export function StageView() {
           {/* Main Stage Top Indicator */}
           <div className="flex items-center justify-between px-3 sm:px-4 py-2 sm:py-2.5 bg-surface-elevated/95 border-b border-border/70 z-20">
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-              <span className="flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold uppercase px-1.5 sm:px-2 py-0.5 rounded bg-brand-gold text-black shrink-0">
+              <span className="flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold uppercase px-1.5 sm:px-2 py-0.5 rounded bg-brand-gold text-brand-contrast shrink-0">
                 Main Stage
               </span>
               <img
@@ -120,7 +120,7 @@ export function StageView() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title={mainStream.platform === "youtube" ? "Open on YouTube" : "Open on Kick"}
-                className="p-1 sm:p-1.5 rounded text-text-secondary hover:text-white hover:bg-surface-hover transition-colors"
+                className="p-1 sm:p-1.5 rounded text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </a>
@@ -166,7 +166,7 @@ export function StageView() {
 
       {/* RIGHT: Secondary Streams (Adaptive: Horizontal Switcher Strip on Mobile, Live Embeds on Desktop) */}
       <div
-        className={`${rightWidthClass} flex flex-col gap-2 sm:gap-2.5 ${rightHeightClass} overflow-y-auto p-2.5 sm:p-3 rounded-2xl bg-[#180A12]/90 border border-border/70 border-l-4 border-l-brand-gold/80 visible-scroll-container shadow-xl transition-all duration-300`}
+        className={`${rightWidthClass} flex flex-col gap-2 sm:gap-2.5 ${rightHeightClass} overflow-y-auto p-2.5 sm:p-3 rounded-2xl bg-surface-elevated/90 border border-border/70 border-l-4 border-l-brand-gold/80 visible-scroll-container shadow-xl transition-all duration-300`}
       >
         {/* Mobile Header / Quick Switcher Label */}
         {sideStreams.length > 0 && (
@@ -224,7 +224,7 @@ export function StageView() {
             onClick={() => openDrawer({ referenceIndex: 0 })}
             className="group flex items-center justify-center gap-2 w-full py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl text-xs font-bold bg-surface-card hover:bg-surface-elevated text-brand-gold border border-border/80 hover:border-brand-gold shadow-md transition-all hover:scale-[1.01] active:scale-[0.99] shrink-0"
           >
-            <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-brand-gold/20 flex items-center justify-center group-hover:bg-brand-gold group-hover:text-black transition-colors">
+            <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-md bg-brand-gold/20 flex items-center justify-center group-hover:bg-brand-gold group-hover:text-brand-contrast transition-colors">
               <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
             </div>
             <span>+ Add a stream ({totalCount}/6)</span>
@@ -261,7 +261,7 @@ function SidecarTile({ stream, onFocus, onRemove }) {
             {stream.channelName}
           </span>
           {stream.platform === "youtube" && (
-            <span className="text-[9px] px-1 py-0.2 rounded bg-red-600/20 text-red-400 border border-red-500/30 font-bold shrink-0">
+            <span className="text-[9px] px-1 py-0.2 rounded bg-brand-red/15 text-brand-red border border-brand-red/40 font-bold shrink-0">
               YT
             </span>
           )}
@@ -315,7 +315,7 @@ function SidecarTile({ stream, onFocus, onRemove }) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 flex flex-col justify-between p-2">
           <div className="flex items-center justify-between">
-            <span className="px-1.5 py-0.5 rounded bg-live text-white font-extrabold text-[9px] uppercase shadow">
+            <span className="px-1.5 py-0.5 rounded bg-live text-brand-contrast font-extrabold text-[9px] uppercase shadow">
               LIVE
             </span>
             {stream.viewerCount > 0 && (
@@ -327,7 +327,7 @@ function SidecarTile({ stream, onFocus, onRemove }) {
             )}
           </div>
           <div className="flex items-center justify-center">
-            <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-gold text-black font-bold text-[10px] shadow-md group-hover/thumb:scale-105 transition-transform">
+            <span className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-gold text-brand-contrast font-bold text-[10px] shadow-md group-hover/thumb:scale-105 transition-transform">
               <ArrowLeftRight className="w-3 h-3 stroke-[2.5]" />
               <span>Tap to Watch</span>
             </span>

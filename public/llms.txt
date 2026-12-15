@@ -6,8 +6,10 @@ StreamView is an independent, zero-login multi-stream web application with no ac
 
 ## Pages
 
-- [Home & Stream Discovery](https://www.streamview.in/): Search live Kick creators, filter by game category or #yatraroleplay, and launch Multi View.
+- [Home & Stream Discovery](https://www.streamview.in/): Overview of StreamView Kick & YouTube multi-stream capabilities and launch links.
 - [Multi View Workspace](https://www.streamview.in/multi-view): Interactive multi-stream player supporting up to 6 simultaneous Kick and YouTube streams in Stage View or Equal Grid.
+- [Kick Multiview Guide](https://www.streamview.in/kick-multiview): Dedicated guide for watching multiple Kick streams together with Solo Audio and shareable URLs.
+- [Yatra RP Live Multi-POV](https://www.streamview.in/yatra-rp): Dedicated directory and multi-POV launcher for live Yatra Roleplay creators on Kick and YouTube.
 - [How It Works](https://www.streamview.in/how-it-works): Technical overview of Kick stream discovery, server filtering, YouTube resolution, and official iframe embedding.
 - [Privacy Policy](https://www.streamview.in/privacy): Details on zero-PII localStorage persistence and third-party embed policies.
 - [Terms of Service](https://www.streamview.in/terms): Usage terms and third-party trademark disclaimers for Kick and YouTube.

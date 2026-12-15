@@ -41,6 +41,23 @@ export function EmptyState() {
   const prevTermRef = useRef(term);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = (params.get("q") || "").trim();
+    if (!initialQ) return;
+    const matchedTag = TRENDING_TAGS.find(
+      (tag) => tag.toLowerCase() === initialQ.toLowerCase()
+    );
+    if (matchedTag) {
+      setActiveTag(matchedTag);
+      setQuery("");
+    } else {
+      setQuery(initialQ);
+      setActiveTag("");
+    }
+  }, []);
+
+  useEffect(() => {
     const trimmed = query.trim();
     if (!isYouTubeInput(trimmed)) {
       setYtStream(null);
@@ -166,7 +183,7 @@ export function EmptyState() {
       </div>
 
       {/* Main Heading */}
-      <h1 className="text-2xl xs:text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-2 sm:mb-4">
+      <h1 className="text-2xl xs:text-3xl sm:text-5xl font-extrabold tracking-tight text-text-primary mb-2 sm:mb-4">
         Build Your <span className="text-gradient">Multi View</span>
       </h1>
       <p className="text-xs sm:text-base text-text-secondary max-w-xl mb-5 sm:mb-8 leading-relaxed px-2">
@@ -217,7 +234,7 @@ export function EmptyState() {
               alt={ytStream.title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#FF0000] text-white font-extrabold text-[10px] tracking-wider uppercase shadow-md">
+            <div className="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#C81E2B] text-white font-extrabold text-[10px] tracking-wider uppercase shadow-md">
               YouTube
             </div>
           </div>
@@ -226,7 +243,7 @@ export function EmptyState() {
               <span className="font-bold text-sm text-text-primary truncate">
                 {ytStream.channelName}
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-red-500/15 text-red-400 font-semibold border border-red-500/30 shrink-0">
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-brand-red/15 text-brand-red font-semibold border border-brand-red/40 shrink-0">
                 Ready to Watch
               </span>
             </div>
@@ -241,7 +258,7 @@ export function EmptyState() {
                   setQuery("");
                   setYtStream(null);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold transition-all shadow-md hover:scale-[1.02] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C81E2B] hover:bg-[#A61722] text-white text-xs font-bold transition-all shadow-md hover:scale-[1.02] cursor-pointer"
               >
                 <Plus className="w-4 h-4 stroke-[3]" />
                 <span>Add YouTube Stream to Multi View</span>
@@ -253,7 +270,7 @@ export function EmptyState() {
 
       {/* YouTube Resolve Error */}
       {ytError && isYouTubeInput(query) && (
-        <div className="w-full max-w-2xl mx-auto p-3 rounded-xl bg-surface-card border border-red-500/40 text-xs text-red-400 mb-4 text-left">
+        <div className="w-full max-w-2xl mx-auto p-3 rounded-xl bg-surface-card border border-brand-red/50 text-xs text-brand-red mb-4 text-left">
           {ytError}
         </div>
       )}
@@ -291,8 +308,8 @@ export function EmptyState() {
               }}
               className={`text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full font-medium transition-all cursor-pointer shrink-0 ${
                 isActive
-                  ? "bg-brand-orange text-white shadow-glow-sm"
-                  : "bg-surface-elevated text-text-secondary hover:text-white border border-border/70 hover:border-brand-gold/50"
+                  ? "bg-brand-orange text-brand-contrast shadow-glow-sm font-semibold"
+                  : "bg-surface-elevated text-text-secondary hover:text-text-primary border border-border/70 hover:border-brand-gold/50"
               }`}
             >
               {tag}
