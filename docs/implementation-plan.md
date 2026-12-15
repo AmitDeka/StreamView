@@ -96,9 +96,9 @@ StreamView/
 │       ├── KickPlayer.jsx          # Secure Kick embed iframe wrapper
 │       └── YouTubePlayer.jsx       # Secure YouTube embed iframe wrapper
 ├── lib/
-│   ├── client-storage.js           # LocalStorage wrapper with bounds
 │   ├── config.js                   # Application constants, tags, and URLs
 │   ├── discovery/
+│   │   ├── client-storage.js       # LocalStorage wrapper with bounds
 │   │   └── signals.js              # Title & tag relevance heuristic engine
 │   ├── kick/
 │   │   ├── client.js               # Kick OAuth client & fetch proxy

@@ -11,28 +11,24 @@ StreamView's interface is designed as an immersive, distraction-free control roo
 ## 2. Color Palette & Design Tokens
 
 ```css
-/* Primary Theme Palette */
---bg-base: #09070C;            /* Deep Obsidian Canvas */
---surface-card: #140E19;        /* Elevated Card Background */
---surface-card-hover: #1E100F;  /* Hover State Background */
+--bg-base: #09070C;
+--surface-card: #140E19;
+--surface-card-hover: #1E100F;
 --border-subtle: rgba(255, 255, 255, 0.08);
 --border-active: rgba(244, 197, 66, 0.4);
 
-/* Brand Accents */
---brand-gold: #F4C542;          /* Primary Accent & CTAs */
---brand-orange: #FF8A2A;        /* Secondary Vibrant Accent */
---brand-red: #E13D32;           /* Urgent / Live Glow */
---brand-pink: #F01867;          /* Gradient Complement */
+--brand-gold: #F4C542;
+--brand-orange: #FF8A2A;
+--brand-red: #E13D32;
+--brand-pink: #F01867;
 
-/* Status Indicators */
---status-live: #22C55E;         /* Neon Green Live Pulse */
---platform-kick: #53FC18;       /* Official Kick Neon Green */
---platform-yt: #FF0000;         /* Official YouTube Red */
+--status-live: #22C55E;
+--platform-kick: #53FC18;
+--platform-yt: #FF0000;
 
-/* Typography */
 --text-primary: #FFFFFF;
---text-secondary: #9CA3AF;      /* Gray 400 */
---text-muted: #6B7280;          /* Gray 500 */
+--text-secondary: #9CA3AF;
+--text-muted: #6B7280;
 ```
 
 ---

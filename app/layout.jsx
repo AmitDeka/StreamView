@@ -2,7 +2,7 @@ import "./globals.css";
 import { Inter, Sora } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { BookmarkFab } from "@/components/common/bookmark-fab";
+import { InstallAppFab } from "@/components/common/install-app-fab";
 import { GoogleAnalytics } from "@/components/common/google-analytics";
 import { StructuredData } from "@/components/common/structured-data";
 import { APP_NAME, APP_URL, GA_TRACKING_ID } from "@/lib/config";
@@ -106,6 +106,11 @@ export const metadata = {
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
   },
+  appleWebApp: {
+    capable: true,
+    title: APP_NAME,
+    statusBarStyle: "black-translucent",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -139,7 +144,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
-        <BookmarkFab />
+        <InstallAppFab />
       </body>
     </html>
   );

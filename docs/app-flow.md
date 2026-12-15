@@ -88,13 +88,13 @@ The client state is governed by `MultiViewContext` in `components/multiview/mult
 ### Context State Model
 ```typescript
 interface MultiViewState {
-  streams: StreamItem[];           // Current active streams (max 6)
-  layoutMode: "equal" | "stage";   // Grid layout algorithm
-  stageIndex: number;              // Index of the primary focus stream
-  syncAudio: boolean;              // Audio sync toggle
-  audioFocusedId: string | null;   // Currently unmuted stream ID
-  recentSearches: string[];        // Persisted in localStorage (max 50)
-  pinnedChannels: string[];        // Persisted in localStorage (max 50)
+  streams: StreamItem[];
+  layoutMode: "equal" | "stage";
+  stageIndex: number;
+  syncAudio: boolean;
+  audioFocusedId: string | null;
+  recentSearches: string[];
+  pinnedChannels: string[];
 }
 ```
 

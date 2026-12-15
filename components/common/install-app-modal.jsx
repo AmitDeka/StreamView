@@ -2,15 +2,23 @@
 
 import { useState, useEffect } from "react";
 import {
-  Bookmark,
+  Download,
   Copy,
   Check,
   X,
   Smartphone,
+  Monitor,
   Sparkles,
+  Loader2,
 } from "lucide-react";
 
-export function BookmarkModal({ isOpen, onClose }) {
+export function InstallAppModal({
+  isOpen,
+  onClose,
+  canOneClickInstall,
+  isInstalling,
+  onOneClickInstall,
+}) {
   const [copied, setCopied] = useState(false);
   const [os, setOs] = useState("windows");
   const [currentUrl, setCurrentUrl] = useState("");
@@ -19,7 +27,12 @@ export function BookmarkModal({ isOpen, onClose }) {
     if (typeof window !== "undefined") {
       setCurrentUrl(window.location.href);
       const ua = window.navigator.userAgent || "";
-      const isTouchMac = /Macintosh/i.test(ua) && Boolean(window.navigator?.maxTouchPoints && window.navigator.maxTouchPoints > 1);
+      const isTouchMac =
+        /Macintosh/i.test(ua) &&
+        Boolean(
+          window.navigator?.maxTouchPoints &&
+            window.navigator.maxTouchPoints > 1
+        );
       if (/iPhone|iPad|iPod/i.test(ua) || isTouchMac) {
         setOs("ios");
       } else if (/Android/i.test(ua)) {
@@ -48,7 +61,8 @@ export function BookmarkModal({ isOpen, onClose }) {
 
   const handleCopy = async () => {
     try {
-      const urlToCopy = currentUrl || (typeof window !== "undefined" ? window.location.href : "");
+      const urlToCopy =
+        currentUrl || (typeof window !== "undefined" ? window.location.href : "");
       await navigator.clipboard.writeText(urlToCopy);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
@@ -64,11 +78,9 @@ export function BookmarkModal({ isOpen, onClose }) {
       }}
       className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-fadeIn"
     >
-      <div className="relative w-full max-w-md bg-surface-card border border-border/90 rounded-2xl p-6 shadow-2xl animate-scaleUp overflow-hidden">
-        {/* Top Glow Accent */}
+      <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-surface-card border border-border/90 rounded-2xl p-6 shadow-2xl animate-scaleUp">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-gold via-brand-orange to-brand-red"></div>
 
-        {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
@@ -78,23 +90,44 @@ export function BookmarkModal({ isOpen, onClose }) {
           <X className="w-5 h-5" />
         </button>
 
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-brand-gold shadow-glow-sm">
-            <Bookmark className="w-5 h-5 fill-brand-gold/20" />
+        <div className="flex items-center gap-3 mb-4 pr-6">
+          <div className="w-10 h-10 rounded-xl bg-brand-gold/15 border border-brand-gold/30 flex items-center justify-center text-brand-gold shadow-glow-sm shrink-0">
+            <Download className="w-5 h-5" />
           </div>
           <div>
             <h3 className="text-base font-bold text-white tracking-tight">
-              Bookmark StreamView
+              Install StreamView App
             </h3>
             <p className="text-xs text-text-muted">
-              Save this page for quick 1-click access anytime
+              Launch Multi View in a dedicated, tab-free window
             </p>
           </div>
         </div>
 
-        {/* OS Selector Pills */}
-        <div className="flex items-center justify-center gap-1.5 mb-1">
+        {canOneClickInstall && (
+          <div className="mb-4">
+            <button
+              type="button"
+              onClick={onOneClickInstall}
+              disabled={isInstalling}
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-brand-gold to-brand-orange text-black hover:brightness-110 transition-all shadow-glow-sm disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            >
+              {isInstalling ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Opening Installer...</span>
+                </>
+              ) : (
+                <>
+                  <Download className="w-4 h-4 stroke-[2.5]" />
+                  <span>Install StreamView Now</span>
+                </>
+              )}
+            </button>
+          </div>
+        )}
+
+        <div className="flex items-center justify-center gap-1.5 mb-1 flex-wrap">
           {[
             { id: "windows", label: "Windows" },
             { id: "mac", label: "macOS" },
@@ -117,7 +150,6 @@ export function BookmarkModal({ isOpen, onClose }) {
           ))}
         </div>
 
-        {/* Shortcut Instruction Box */}
         <div className="my-4 p-4 rounded-xl bg-surface-elevated border border-border/80 text-center">
           {os === "ios" ? (
             <div className="flex flex-col items-center gap-2">
@@ -125,11 +157,9 @@ export function BookmarkModal({ isOpen, onClose }) {
                 <Smartphone className="w-4 h-4" />
               </div>
               <p className="text-xs text-text-secondary leading-relaxed">
-                Tap the <span className="font-semibold text-white">Share button (⎋)</span> at the bottom of Safari, then select{" "}
-                <span className="font-semibold text-brand-gold">
-                  &quot;Add to Bookmarks&quot;
-                </span>{" "}
-                or{" "}
+                Tap the{" "}
+                <span className="font-semibold text-white">Share button (⎋)</span>{" "}
+                in Safari, then choose{" "}
                 <span className="font-semibold text-brand-gold">
                   &quot;Add to Home Screen&quot;
                 </span>
@@ -142,9 +172,10 @@ export function BookmarkModal({ isOpen, onClose }) {
                 <Smartphone className="w-4 h-4" />
               </div>
               <p className="text-xs text-text-secondary leading-relaxed">
-                Tap your browser menu (<span className="font-semibold text-white">⋮</span> at the top right) and select{" "}
+                Tap the browser menu (<span className="font-semibold text-white">⋮</span>{" "}
+                at the top right) and select{" "}
                 <span className="font-semibold text-brand-gold">
-                  &quot;Add to Bookmarks&quot;
+                  &quot;Install app&quot;
                 </span>{" "}
                 or{" "}
                 <span className="font-semibold text-brand-gold">
@@ -153,42 +184,47 @@ export function BookmarkModal({ isOpen, onClose }) {
                 .
               </p>
             </div>
-          ) : (
-            <div className="flex flex-col items-center gap-2.5">
-              <div className="flex items-center gap-1.5">
-                {os === "mac" ? (
-                  <>
-                    <kbd className="px-2.5 py-1 text-xs font-bold text-text-primary bg-surface-card border border-border rounded-lg shadow-sm">
-                      ⌘ Cmd
-                    </kbd>
-                    <span className="text-text-muted font-bold">+</span>
-                    <kbd className="px-2.5 py-1 text-xs font-bold text-text-primary bg-surface-card border border-border rounded-lg shadow-sm">
-                      D
-                    </kbd>
-                  </>
-                ) : (
-                  <>
-                    <kbd className="px-2.5 py-1 text-xs font-bold text-text-primary bg-surface-card border border-border rounded-lg shadow-sm">
-                      Ctrl
-                    </kbd>
-                    <span className="text-text-muted font-bold">+</span>
-                    <kbd className="px-2.5 py-1 text-xs font-bold text-text-primary bg-surface-card border border-border rounded-lg shadow-sm">
-                      D
-                    </kbd>
-                  </>
-                )}
+          ) : os === "mac" ? (
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-surface-card border border-border flex items-center justify-center text-brand-gold">
+                <Monitor className="w-4 h-4" />
               </div>
-              <p className="text-xs text-text-secondary">
-                Press the shortcut above on your keyboard to instantly add this page to your bookmarks bar.
+              <p className="text-xs text-text-secondary leading-relaxed">
+                In <span className="font-semibold text-white">Chrome / Edge</span>, click
+                the{" "}
+                <span className="font-semibold text-brand-gold">Install icon</span> in
+                the address bar. In{" "}
+                <span className="font-semibold text-white">Safari</span>, open{" "}
+                <span className="font-semibold text-brand-gold">
+                  File → Add to Dock
+                </span>
+                .
+              </p>
+            </div>
+          ) : (
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-surface-card border border-border flex items-center justify-center text-brand-gold">
+                <Monitor className="w-4 h-4" />
+              </div>
+              <p className="text-xs text-text-secondary leading-relaxed">
+                In <span className="font-semibold text-white">Chrome or Edge</span>, click
+                the{" "}
+                <span className="font-semibold text-brand-gold">Install icon</span> in
+                the address bar (or menu{" "}
+                <span className="font-semibold text-white">⋮ → Install StreamView</span>
+                ). On unsupported browsers, press{" "}
+                <kbd className="px-1.5 py-0.5 text-[10px] font-bold text-text-primary bg-surface-card border border-border rounded">
+                  Ctrl + D
+                </kbd>{" "}
+                to bookmark.
               </p>
             </div>
           )}
         </div>
 
-        {/* 1-Click Copy URL Box */}
         <div className="space-y-2 mb-4">
           <label className="text-[11px] font-semibold text-text-muted uppercase tracking-wider block">
-            Or Copy Link
+            Or Copy App Link
           </label>
           <div className="flex items-center gap-2 p-1.5 rounded-xl bg-surface-elevated border border-border">
             <input
@@ -221,19 +257,19 @@ export function BookmarkModal({ isOpen, onClose }) {
           </div>
         </div>
 
-        {/* Auto-Save Helper Tip */}
         <div className="flex items-start gap-2 p-3 rounded-xl bg-brand-gold/10 border border-brand-gold/20 text-[11px] text-text-secondary mb-5">
           <Sparkles className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
           <span>
-            <strong className="text-brand-gold font-semibold">Auto-Save:</strong> StreamView remembers your active streams and layout automatically. When you open your bookmark later, your layout will load right up!
+            <strong className="text-brand-gold font-semibold">Auto-Save:</strong>{" "}
+            StreamView remembers your active streams and layout automatically, and opens
+            straight into Multi View when launched as an app.
           </span>
         </div>
 
-        {/* Bottom Done Button */}
         <button
           type="button"
           onClick={onClose}
-          className="w-full py-2.5 rounded-xl text-xs font-semibold bg-surface-elevated hover:bg-surface-hover text-text-primary border border-border/80 transition-colors"
+          className="w-full py-2.5 rounded-xl text-xs font-semibold bg-surface-elevated hover:bg-surface-hover text-text-primary border border-border/80 transition-colors cursor-pointer"
         >
           Got it, Close
         </button>

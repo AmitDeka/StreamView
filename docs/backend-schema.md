@@ -141,20 +141,20 @@ Returns curated live streams partitioned by language or category.
 ### Unified `StreamItem` Schema
 ```typescript
 interface StreamItem {
-  id: string;                      // Unique identifier: "kick_<id>" or "yt_<videoId>"
-  channelName: string;            // Display creator name
-  title: string;                  // Stream or broadcast session title
-  category: string;               // Game or category name
-  language: string;               // Language tag ("Hindi", "English", "YouTube")
-  viewerCount: number | null;     // Live concurrent viewers (null for YT unlisted)
-  thumbnailUrl: string;           // Live stream preview poster
-  avatarUrl: string;              // Creator profile avatar
-  isLive: boolean;                // Live broadcasting status
-  platform: "kick" | "youtube";   // Origin platform
-  slug?: string;                  // Kick channel slug (for kickFetch)
-  youtubeVideoId?: string;        // 11-char YouTube identifier
-  customUrl?: string;             // Canonical source URL
-  authorUrl?: string;             // Channel page URL
+  id: string;
+  channelName: string;
+  title: string;
+  category: string;
+  language: string;
+  viewerCount: number | null;
+  thumbnailUrl: string;
+  avatarUrl: string;
+  isLive: boolean;
+  platform: "kick" | "youtube";
+  slug?: string;
+  youtubeVideoId?: string;
+  customUrl?: string;
+  authorUrl?: string;
 }
 ```
 
@@ -168,5 +168,5 @@ interface StreamItem {
    - `lib/kick/client.js` caches tokens in `cachedToken` with `tokenExpiresAt = Date.now() + (expires_in - 60) * 1000`.
    - Client secrets are strictly sourced from environment variables (`process.env.KICK_CLIENT_ID` & `KICK_CLIENT_SECRET`).
 3. **In-Memory Collection Upper Bounds**:
-   - In `lib/kick/yatra.js`, `MAX_DYNAMIC_YATRA_CHANNELS` is capped to `DEFAULT + 30`.
-   - In `fetchYatraStreams()`, concurrent queries are capped with `.slice(0, 30)`.
+   - In `lib/kick/yatra.js`, `MAX_DYNAMIC_YATRA_CHANNELS` is bounded to `DEFAULT_YATRA_CHANNELS.length + 60`.
+   - In `fetchYatraStreams()`, all curated community creators are queried in parallel without arbitrary slicing, returning `Math.max(limit, 40)` results.

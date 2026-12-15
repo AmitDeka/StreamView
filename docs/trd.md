@@ -34,14 +34,12 @@
 Both Kick and YouTube players are embedded using hardened HTML5 iframe configurations:
 
 ```html
-<!-- Kick Player -->
 <iframe
   src="https://player.kick.com/{channel}?muted=true&autoplay=true"
   allow="autoplay; fullscreen"
   sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
 />
 
-<!-- YouTube Player -->
 <iframe
   src="https://www.youtube.com/embed/{videoId}?autoplay=1&mute=1&enablejsapi=1"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; presentation"
@@ -56,7 +54,7 @@ All user-provided URLs in `/api/youtube/resolve` are processed through a three-s
 3. Outbound fetch destination is strictly reconstructed as `https://www.youtube.com${normalizedPath}`, preventing host spoofing, IP manipulation, or loopback requests.
 
 ### 3.3. Client Storage Bounds
-In `lib/client-storage.js`:
+In `lib/discovery/client-storage.js`:
 - All reads wrap `JSON.parse` in defensive try/catch blocks with fallbacks.
 - History and pinned channel arrays are strictly bounded to `50` items with `.slice(0, 50)`, preventing `QUOTA_EXCEEDED_ERR` in browser storage.
 
@@ -65,5 +63,5 @@ In `lib/client-storage.js`:
 ## 4. Scalability & System Limits
 
 - **Maximum Streams per Workspace**: 6 concurrent players (balances CPU/GPU decode loads on consumer hardware).
-- **Concurrent API Queries**: Capped at 30 concurrent sub-requests in `fetchYatraStreams`.
-- **Dynamic In-Memory Registry**: Capped at `DEFAULT_CHANNELS.length + 30` entries to preserve low serverless memory footprints (< 128MB).
+- **Community Stream Query Concurrency**: All curated community creators are queried in parallel, returning `Math.max(limit, 40)` matching streams.
+- **Dynamic In-Memory Registry**: Capped at `DEFAULT_YATRA_CHANNELS.length + 60` entries to preserve low serverless memory footprints (< 128MB).
