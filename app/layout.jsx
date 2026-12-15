@@ -21,11 +21,8 @@ const sora = Sora({
 });
 
 export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF8FD" },
-    { media: "(prefers-color-scheme: dark)", color: "#13111C" },
-  ],
-  colorScheme: "light dark",
+  themeColor: "#09070C",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -120,14 +117,8 @@ export default function RootLayout({ children }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID || GA_TRACKING_ID;
 
   return (
-    <html lang="en" suppressHydrationWarning className={`dark ${inter.variable} ${sora.variable}`}>
+    <html lang="en" className={`dark ${inter.variable} ${sora.variable}`}>
       <head>
-        <script
-          id="theme-init"
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('streamview_theme');var p=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var t=(s==='light'||s==='dark')?s:p;var r=document.documentElement;if(t==='dark'){r.classList.add('dark');r.classList.remove('light');r.style.colorScheme='dark';}else{r.classList.remove('dark');r.classList.add('light');r.style.colorScheme='light';}}catch(e){}})();`,
-          }}
-        />
         <link rel="preconnect" href="https://api.dicebear.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://player.kick.com" />
         <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
@@ -154,7 +145,7 @@ export default function RootLayout({ children }) {
           </>
         )}
       </head>
-      <body className="bg-subtle-grid min-h-screen flex flex-col antialiased selection:bg-brand-gold selection:text-brand-contrast font-sans">
+      <body className="bg-subtle-grid min-h-screen flex flex-col antialiased selection:bg-brand-orange selection:text-white font-sans">
         <Navbar />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />

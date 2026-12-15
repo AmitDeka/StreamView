@@ -84,14 +84,14 @@ export default function YatraRpPage() {
           <span>Dedicated to the Yatra Roleplay Community</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-text-primary mb-4 sm:mb-6 leading-tight">
+        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white mb-4 sm:mb-6 leading-tight">
           Yatra RP Live{" "}
           <span className="text-gradient">Multi-POV Streams</span>
         </h1>
 
         <p className="text-sm sm:text-lg text-text-secondary leading-relaxed mb-8">
           Follow bank heists, police pursuits, gang wars, and courtroom roleplay across{" "}
-          <strong className="text-text-primary font-semibold">Yatra Roleplay</strong> from multiple creator perspectives simultaneously. Built for Kick &amp; YouTube GTA V RP viewers.
+          <strong className="text-white font-semibold">Yatra Roleplay</strong> from multiple creator perspectives simultaneously. Built for Kick &amp; YouTube GTA V RP viewers.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
@@ -117,7 +117,7 @@ export default function YatraRpPage() {
           <div className="w-10 h-10 rounded-xl bg-surface-elevated border border-border flex items-center justify-center text-brand-gold mb-4">
             <Radio className="w-5 h-5" />
           </div>
-          <h2 className="text-base sm:text-lg font-bold text-text-primary mb-2">
+          <h2 className="text-base sm:text-lg font-bold text-white mb-2">
             Multi-POV Storylines
           </h2>
           <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
@@ -129,7 +129,7 @@ export default function YatraRpPage() {
           <div className="w-10 h-10 rounded-xl bg-surface-elevated border border-border flex items-center justify-center text-brand-orange mb-4">
             <Users className="w-5 h-5" />
           </div>
-          <h2 className="text-base sm:text-lg font-bold text-text-primary mb-2">
+          <h2 className="text-base sm:text-lg font-bold text-white mb-2">
             Every Creator Discovered
           </h2>
           <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
@@ -141,7 +141,7 @@ export default function YatraRpPage() {
           <div className="w-10 h-10 rounded-xl bg-surface-elevated border border-border flex items-center justify-center text-brand-pink mb-4">
             <ShieldCheck className="w-5 h-5" />
           </div>
-          <h2 className="text-base sm:text-lg font-bold text-text-primary mb-2">
+          <h2 className="text-base sm:text-lg font-bold text-white mb-2">
             Zero Rival Server Clutter
           </h2>
           <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
@@ -153,7 +153,7 @@ export default function YatraRpPage() {
       <section className="p-6 sm:p-8 rounded-2xl bg-surface-card border border-border/80 mb-14">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
-            <h2 className="text-lg sm:text-xl font-bold text-text-primary">
+            <h2 className="text-lg sm:text-xl font-bold text-white">
               Tracked Yatra RP Creators ({yatraStreamers.length})
             </h2>
             <p className="text-xs sm:text-sm text-text-secondary">
@@ -182,7 +182,7 @@ export default function YatraRpPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg sm:text-2xl font-bold text-text-primary">
+        <h2 className="text-lg sm:text-2xl font-bold text-white">
           Yatra RP Multi View FAQs
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -191,7 +191,7 @@ export default function YatraRpPage() {
               key={item.q}
               className="p-5 rounded-2xl bg-surface-card border border-border/80"
             >
-              <h3 className="text-sm sm:text-base font-bold text-text-primary mb-2">
+              <h3 className="text-sm sm:text-base font-bold text-white mb-2">
                 {item.q}
               </h3>
               <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">

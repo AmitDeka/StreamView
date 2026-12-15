@@ -93,15 +93,15 @@ export default function KickMultiviewPage() {
           <span>Multi Kick Stream Viewer · Up to 6 Official Embeds</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-text-primary mb-4 sm:mb-6 leading-tight">
+        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white mb-4 sm:mb-6 leading-tight">
           Kick Multiview — Watch{" "}
           <span className="text-gradient">Multiple Kick Streams</span> Together
         </h1>
 
         <p className="text-sm sm:text-lg text-text-secondary leading-relaxed mb-8">
           Open up to 6 Kick live streams in one distraction-free Multi View workspace. Swap between{" "}
-          <strong className="text-text-primary font-semibold">Stage View</strong> and{" "}
-          <strong className="text-text-primary font-semibold">Equal Grid</strong>, isolate audio in 1 click, and combine YouTube live streams alongside Kick with zero account required.
+          <strong className="text-white font-semibold">Stage View</strong> and{" "}
+          <strong className="text-white font-semibold">Equal Grid</strong>, isolate audio in 1 click, and combine YouTube live streams alongside Kick with zero account required.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
@@ -127,7 +127,7 @@ export default function KickMultiviewPage() {
           <div className="w-10 h-10 rounded-xl bg-surface-elevated border border-border flex items-center justify-center text-brand-gold mb-4">
             <Layers className="w-5 h-5" />
           </div>
-          <h2 className="text-base sm:text-lg font-bold text-text-primary mb-2">
+          <h2 className="text-base sm:text-lg font-bold text-white mb-2">
             Stage View &amp; Equal Grid
           </h2>
           <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
@@ -139,7 +139,7 @@ export default function KickMultiviewPage() {
           <div className="w-10 h-10 rounded-xl bg-surface-elevated border border-border flex items-center justify-center text-brand-orange mb-4">
             <Volume2 className="w-5 h-5" />
           </div>
-          <h2 className="text-base sm:text-lg font-bold text-text-primary mb-2">
+          <h2 className="text-base sm:text-lg font-bold text-white mb-2">
             1-Click Solo Audio Control
           </h2>
           <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
@@ -151,7 +151,7 @@ export default function KickMultiviewPage() {
           <div className="w-10 h-10 rounded-xl bg-surface-elevated border border-border flex items-center justify-center text-brand-pink mb-4">
             <Zap className="w-5 h-5" />
           </div>
-          <h2 className="text-base sm:text-lg font-bold text-text-primary mb-2">
+          <h2 className="text-base sm:text-lg font-bold text-white mb-2">
             Shareable Multi-Stream Links
           </h2>
           <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
@@ -161,7 +161,7 @@ export default function KickMultiviewPage() {
       </section>
 
       <section className="p-6 sm:p-8 rounded-2xl bg-surface-card border border-border/80 mb-14">
-        <h2 className="text-lg sm:text-xl font-bold text-text-primary mb-2">
+        <h2 className="text-lg sm:text-xl font-bold text-white mb-2">
           Jump Directly Into Popular Kick Categories
         </h2>
         <p className="text-xs sm:text-sm text-text-secondary mb-5">
@@ -181,7 +181,7 @@ export default function KickMultiviewPage() {
       </section>
 
       <section className="p-6 sm:p-8 rounded-2xl bg-surface-card border border-border/80 mb-14">
-        <h2 className="text-lg sm:text-xl font-bold text-text-primary mb-4">
+        <h2 className="text-lg sm:text-xl font-bold text-white mb-4">
           How to Watch Multiple Kick Streams in 3 Steps
         </h2>
         <ol className="space-y-3 text-xs sm:text-sm text-text-secondary">
@@ -194,20 +194,20 @@ export default function KickMultiviewPage() {
           <li className="flex items-start gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
             <span>
-              Click <strong className="text-text-primary">+ Add</strong> on up to 6 live streams to assemble your grid, or use the discovery drawer to find related streamers automatically.
+              Click <strong className="text-white">+ Add</strong> on up to 6 live streams to assemble your grid, or use the discovery drawer to find related streamers automatically.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
             <span>
-              Use <strong className="text-text-primary">Stage View</strong>, <strong className="text-text-primary">Promote to Stage</strong>, and <strong className="text-text-primary">Solo Audio</strong> to follow every angle cleanly.
+              Use <strong className="text-white">Stage View</strong>, <strong className="text-white">Promote to Stage</strong>, and <strong className="text-white">Solo Audio</strong> to follow every angle cleanly.
             </span>
           </li>
         </ol>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg sm:text-2xl font-bold text-text-primary">
+        <h2 className="text-lg sm:text-2xl font-bold text-white">
           Kick Multiview Frequently Asked Questions
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -216,7 +216,7 @@ export default function KickMultiviewPage() {
               key={item.q}
               className="p-5 rounded-2xl bg-surface-card border border-border/80"
             >
-              <h3 className="text-sm sm:text-base font-bold text-text-primary mb-2">
+              <h3 className="text-sm sm:text-base font-bold text-white mb-2">
                 {item.q}
               </h3>
               <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">

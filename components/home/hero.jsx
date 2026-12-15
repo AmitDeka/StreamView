@@ -15,13 +15,13 @@ export function HomeHero() {
           <span className="text-text-secondary font-normal hidden xs:inline">Yatra RP Friendly</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tight text-text-primary mb-4 sm:mb-6 leading-[1.15]">
+        <h1 className="text-3xl sm:text-5xl lg:text-7xl font-black tracking-tight text-white mb-4 sm:mb-6 leading-[1.15]">
           Kick Multiview &amp; <br className="hidden sm:inline" />
           <span className="text-gradient">Multi Stream Player</span>
         </h1>
 
         <p className="text-sm sm:text-lg text-text-secondary max-w-2xl mb-8 sm:mb-10 leading-relaxed px-2">
-          Watch up to <strong className="text-text-primary font-semibold">6 Kick live streams and YouTube broadcasts</strong> together in one tab with zero login. Switch audio in 1 click, swap into Stage View, and discover live creators across gaming, esports, and the <Link href="/yatra-rp" className="text-brand-gold font-semibold hover:underline">Yatra RP community</Link>.
+          Watch up to <strong className="text-white font-semibold">6 Kick live streams and YouTube broadcasts</strong> together in one tab with zero login. Switch audio in 1 click, swap into Stage View, and discover live creators across gaming, esports, and the <Link href="/yatra-rp" className="text-brand-gold font-semibold hover:underline">Yatra RP community</Link>.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto">
