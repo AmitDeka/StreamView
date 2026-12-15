@@ -26,7 +26,16 @@ export function InstallAppFab() {
     setIsReady(true);
 
     if ("serviceWorker" in window.navigator) {
-      window.navigator.serviceWorker.register("/sw.js").catch(() => {});
+      if (process.env.NODE_ENV === "production") {
+        window.navigator.serviceWorker.register("/sw.js").catch(() => {});
+      } else {
+        window.navigator.serviceWorker
+          .getRegistrations()
+          .then((registrations) => {
+            registrations.forEach((registration) => registration.unregister());
+          })
+          .catch(() => {});
+      }
     }
 
     const handleBeforeInstallPrompt = (e) => {

@@ -6,7 +6,12 @@ import { StreamCard } from "./stream-card";
 import { TRENDING_TAGS } from "@/lib/config";
 import { Search, Sparkles, Flame, Loader2, Heart, Plus } from "lucide-react";
 import { SearchTipBanner } from "@/components/common/search-tip-banner";
-import { getKnownYatraParam, saveYatraChannel } from "@/lib/discovery/client-storage";
+import {
+  getKnownYatraParam,
+  saveYatraChannel,
+  getCachedStreamList,
+  setCachedStreamList,
+} from "@/lib/discovery/client-storage";
 import { extractYouTubeVideoId } from "@/lib/youtube/resolve";
 
 function isYouTubeInput(str) {
@@ -96,8 +101,15 @@ export function EmptyState() {
     }
 
     const currentLimit = isNewSearch ? 20 : limit;
+    const cacheKey = `empty:${term}:${currentLimit}`;
+    const cachedStreams = getCachedStreamList(cacheKey);
 
-    if (currentLimit === 20) {
+    if (cachedStreams && cachedStreams.length > 0) {
+      setStreams(cachedStreams);
+      setHasMore(cachedStreams.length >= currentLimit);
+      setIsLoading(false);
+      setIsLoadingMore(false);
+    } else if (currentLimit === 20) {
       setIsLoading(true);
     } else {
       setIsLoadingMore(true);
@@ -118,6 +130,7 @@ export function EmptyState() {
             const list = json.data || [];
             setStreams(list);
             setHasMore(list.length >= currentLimit);
+            setCachedStreamList(cacheKey, list);
 
             for (const s of list) {
               const t = (s.title || "").toLowerCase();

@@ -119,6 +119,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`dark ${inter.variable} ${sora.variable}`}>
       <head>
+        <link rel="preconnect" href="https://api.dicebear.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://player.kick.com" />
+        <link rel="dns-prefetch" href="https://www.youtube-nocookie.com" />
+        <link rel="dns-prefetch" href="https://i.ytimg.com" />
+        <link rel="dns-prefetch" href="https://images.kick.com" />
         <StructuredData />
         {gaId && (
           <>

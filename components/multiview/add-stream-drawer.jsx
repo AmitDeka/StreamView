@@ -6,7 +6,12 @@ import { StreamCard } from "./stream-card";
 import { extractDiscoverySignals } from "@/lib/discovery/signals";
 import { TRENDING_TAGS } from "@/lib/config";
 import { SearchTipBanner } from "@/components/common/search-tip-banner";
-import { getKnownYatraParam, saveYatraChannel } from "@/lib/discovery/client-storage";
+import {
+  getKnownYatraParam,
+  saveYatraChannel,
+  getCachedStreamList,
+  setCachedStreamList,
+} from "@/lib/discovery/client-storage";
 import { X, Search, Sparkles, Hash, Gamepad2, Loader2, Check, Radio, Flame, Plus } from "lucide-react";
 import { extractYouTubeVideoId } from "@/lib/youtube/resolve";
 
@@ -128,19 +133,31 @@ export function AddStreamDrawer() {
     }
 
     const currentLimit = isNewFilter ? 20 : limit;
+    const hasSearch = Boolean(searchQuery.trim());
+    const hasFilter = Boolean(activeFilter.trim());
+    const refChannel = firstStream?.channelName || activeReferenceStream?.channelName || "";
+    const excludeList = selectedStreams.map((s) => s.channelName);
+    const excludeSet = new Set(excludeList.map((n) => String(n).toLowerCase()));
+    const cacheKey = `drawer:${searchQuery.trim()}|${activeFilter.trim()}|${refChannel}|${currentLimit}`;
+    const cachedStreams = getCachedStreamList(cacheKey);
+    const filteredCached =
+      cachedStreams && cachedStreams.length > 0
+        ? cachedStreams.filter((s) => s?.channelName && !excludeSet.has(s.channelName.toLowerCase()))
+        : null;
 
-    if (currentLimit === 20) {
+    if (filteredCached && filteredCached.length > 0) {
+      setStreams(filteredCached);
+      setHasMore(cachedStreams.length >= currentLimit);
+      setIsLoading(false);
+      setIsLoadingMore(false);
+    } else if (currentLimit === 20) {
       setIsLoading(true);
     } else {
       setIsLoadingMore(true);
     }
 
-    const hasSearch = Boolean(searchQuery.trim());
-    const hasFilter = Boolean(activeFilter.trim());
-
     const timeout = setTimeout(async () => {
       try {
-        const excludeList = selectedStreams.map((s) => s.channelName);
         const known = getKnownYatraParam();
         const knownQuery = known ? `&known=${encodeURIComponent(known)}` : "";
         
@@ -150,14 +167,12 @@ export function AddStreamDrawer() {
             excludeList.join(",")
           )}${knownQuery}`;
         } else if (hasFilter) {
-          const refChannel = firstStream?.channelName || activeReferenceStream?.channelName || "";
           url = `/api/kick/related?channel=${encodeURIComponent(
             refChannel
           )}&filter=${encodeURIComponent(activeFilter)}&limit=${currentLimit}&exclude=${encodeURIComponent(
             excludeList.join(",")
           )}${knownQuery}`;
         } else {
-          const refChannel = firstStream?.channelName || activeReferenceStream?.channelName || "";
           url = `/api/kick/related?channel=${encodeURIComponent(
             refChannel
           )}&filter=&limit=${currentLimit}&exclude=${encodeURIComponent(excludeList.join(","))}${knownQuery}`;
@@ -171,6 +186,7 @@ export function AddStreamDrawer() {
           const list = json.data || [];
           setStreams(list);
           setHasMore(list.length >= currentLimit);
+          setCachedStreamList(cacheKey, list);
 
           for (const s of list) {
             const t = (s.title || "").toLowerCase();
@@ -185,7 +201,7 @@ export function AddStreamDrawer() {
           }
         }
       } catch (err) {
-        if (isMounted) {
+        if (isMounted && (!filteredCached || filteredCached.length === 0)) {
           setErrorMsg("Live stream discovery is temporarily unavailable. Please try again.");
         }
       } finally {

@@ -1,22 +1,18 @@
-# StreamView - Watch Multiple Kick Streams Together
+# StreamView
 
-> StreamView is a high-performance web application that allows users to discover related live Kick streams and watch up to 6 streams simultaneously in customizable Stage View and Equal Grid layouts. Proudly dedicated to the Yatra Roleplay community.
+> Watch multiple Kick live streams and YouTube broadcasts simultaneously in an adaptive Multi View workspace. Built for gaming communities and Yatra RP viewers using official embed players.
 
-## Core Features
-- **Multi View Workspace**: Watch up to 6 live Kick streams simultaneously with synchronized layouts.
-- **Stage View**: Features 1 primary stream on a cinema stage with standby stream previews and one-click stream swapping.
-- **Equal Grid**: Balanced side-by-side grids (Single, 2-Stream 50/50, 3-Stream, 2x2 4-Stream, 6-Stream).
-- **Contextual Discovery**: Dynamically discovers related live streams via hashtags (#yatraroleplay, etc.), category signals, and streamer usernames.
-- **Official Player Integration**: Embeds official Kick video players directly with no stream proxying or tampering.
+StreamView is an independent, zero-login multi-stream web application with no account tracking. It discovers live Yatra Roleplay and gaming streams on Kick, resolves YouTube live broadcasts and video URLs, and lets viewers watch up to 6 streams side-by-side with one-click Solo Audio and Stage View swapping.
 
-## Key URLs
-- Home: https://www.streamview.in/
-- Multi View Workspace: https://www.streamview.in/multi-view
-- How It Works: https://www.streamview.in/how-it-works
-- Terms of Service: https://www.streamview.in/terms
-- Privacy Policy: https://www.streamview.in/privacy
+## Pages
 
-## Technical Stack
-- Framework: Next.js 14 (App Router)
-- Styling: Tailwind CSS
-- Platform: Kick Live Streaming Platform
+- [Home & Stream Discovery](https://www.streamview.in/): Search live Kick creators, filter by game category or #yatraroleplay, and launch Multi View.
+- [Multi View Workspace](https://www.streamview.in/multi-view): Interactive multi-stream player supporting up to 6 simultaneous Kick and YouTube streams in Stage View or Equal Grid.
+- [How It Works](https://www.streamview.in/how-it-works): Technical overview of Kick stream discovery, server filtering, YouTube resolution, and official iframe embedding.
+- [Privacy Policy](https://www.streamview.in/privacy): Details on zero-PII localStorage persistence and third-party embed policies.
+- [Terms of Service](https://www.streamview.in/terms): Usage terms and third-party trademark disclaimers for Kick and YouTube.
+
+## Optional
+
+- [XML Sitemap](https://www.streamview.in/sitemap.xml): Search engine sitemap of indexable pages.
+- [Web App Manifest](https://www.streamview.in/manifest.webmanifest): Installable web app metadata for StreamView.
