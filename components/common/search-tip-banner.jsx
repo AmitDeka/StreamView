@@ -38,7 +38,7 @@ export function SearchTipBanner({ className = "", onExampleClick }) {
           </strong>{" "}
           Due to Kick API limitations on hashtags, some streams may not always
           appear under{" "}
-          <code className="text-brand-gold bg-surface-elevated px-1.5 py-0.5 rounded font-mono text-[10px] sm:text-[11px] border border-border/50">
+          <code className="text-brand-gold bg-black/40 px-1 py-0.5 rounded font-mono text-[10px] sm:text-[11px]">
             #tags
           </code>
           . If you can&apos;t find a stream,{" "}

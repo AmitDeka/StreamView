@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { APP_NAME } from "@/lib/config";
 import { LayoutGrid, Github } from "lucide-react";
-import { ThemeToggle } from "@/components/common/theme-toggle";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -24,7 +23,7 @@ export function Navbar() {
             </div>
           </div>
           <div className="flex flex-col">
-            <span className="text-base sm:text-lg font-bold tracking-tight text-text-primary group-hover:text-brand-gold transition-colors leading-tight">
+            <span className="text-base sm:text-lg font-bold tracking-tight text-white group-hover:text-brand-gold transition-colors leading-tight">
               {APP_NAME}
             </span>
             <span className="text-[9px] sm:text-[10px] font-medium tracking-wider uppercase text-text-muted">
@@ -40,7 +39,7 @@ export function Navbar() {
             className={`px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
               pathname === "/"
                 ? "text-brand-gold bg-surface-elevated border border-border/70"
-                : "text-text-secondary hover:text-text-primary hover:bg-surface-hover/50"
+                : "text-text-secondary hover:text-white hover:bg-surface-hover/50"
             }`}
           >
             Home
@@ -50,7 +49,7 @@ export function Navbar() {
             className={`hidden xs:inline-flex px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
               pathname === "/how-it-works"
                 ? "text-brand-gold bg-surface-elevated border border-border/70"
-                : "text-text-secondary hover:text-text-primary hover:bg-surface-hover/50"
+                : "text-text-secondary hover:text-white hover:bg-surface-hover/50"
             }`}
           >
             How It Works
@@ -67,14 +66,12 @@ export function Navbar() {
             <span>Multi View</span>
           </Link>
 
-          <ThemeToggle />
-
           <a
             href="https://github.com/AmitDeka/StreamView"
             target="_blank"
             rel="noopener noreferrer"
             title="View StreamView on GitHub"
-            className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary bg-surface-elevated/70 hover:bg-surface-elevated border border-border/70 hover:border-border transition-all"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-white bg-surface-elevated/70 hover:bg-surface-elevated border border-border/70 hover:border-border transition-all"
           >
             <Github className="w-4 h-4" />
             <span>GitHub</span>

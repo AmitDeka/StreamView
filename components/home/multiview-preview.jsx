@@ -96,7 +96,8 @@ export function MultiViewPreview() {
             <span className="text-text-primary font-mono text-xs">#yatraroleplay</span>
           </div>
 
-          <div className="p-3 rounded-lg bg-surface-elevated border border-border/60 space-y-2.5">
+          {/* Simple Streamer Card */}
+          <div className="p-3 rounded-lg bg-black/50 border border-border/60 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <img
@@ -105,25 +106,26 @@ export function MultiViewPreview() {
                   className="w-9 h-9 rounded-full border border-brand-gold/40 object-cover shrink-0"
                 />
                 <div className="min-w-0">
-                  <span className="font-bold text-text-primary text-xs block truncate">
+                  <span className="font-bold text-white text-xs block truncate">
                     {stream1.channelName}
                   </span>
                   <div className="flex items-center gap-1.5 text-[10px] text-text-muted">
                     <span>{stream1.category}</span>
                     <span>•</span>
-                    <span className="text-live font-semibold">● {stream1.viewerCount}</span>
+                    <span className="text-live font-semibold">🔴 {stream1.viewerCount}</span>
                   </div>
                 </div>
               </div>
             </div>
 
+            {/* Simple Add Button */}
             <button
               type="button"
               onClick={() => toggleStream(stream1.id)}
               className={`w-full py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 isStream1Added
                   ? "bg-live/20 text-live border border-live/50 shadow-glow-sm"
-                  : "bg-brand-gold hover:bg-brand-orange text-brand-contrast shadow-sm"
+                  : "bg-brand-gold hover:bg-brand-orange text-black shadow-sm"
               }`}
             >
               {isStream1Added ? (
@@ -153,18 +155,20 @@ export function MultiViewPreview() {
       icon: Sparkles,
       uiPreview: (
         <div className="w-full p-3 rounded-xl bg-surface-card border border-border/70 space-y-2.5">
+          {/* Signal Indicator */}
           <div className="flex items-center justify-between text-[11px] px-2.5 py-1.5 rounded-md bg-brand-orange/15 border border-brand-orange/30 text-brand-orange">
             <span className="font-semibold">Auto-matched:</span>
-            <span className="font-mono font-bold text-text-primary">#yatraroleplay</span>
+            <span className="font-mono font-bold text-white">#yatraroleplay</span>
           </div>
 
+          {/* 2 Simple Connected Streamer Rows */}
           <div className="space-y-1.5">
             {[stream2, stream3].map((s) => {
               const isAdded = addedIds.includes(s.id);
               return (
                 <div
                   key={s.id}
-                  className="p-2 rounded-lg bg-surface-elevated border border-border/60 flex items-center justify-between gap-2"
+                  className="p-2 rounded-lg bg-black/50 border border-border/60 flex items-center justify-between gap-2"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <img
@@ -173,11 +177,11 @@ export function MultiViewPreview() {
                       className="w-7 h-7 rounded-full border border-border object-cover shrink-0"
                     />
                     <div className="min-w-0">
-                      <span className="font-bold text-text-primary text-[11px] block truncate">
+                      <span className="font-bold text-white text-[11px] block truncate">
                         {s.channelName}
                       </span>
                       <span className="text-[10px] text-live font-semibold block">
-                        ● {s.viewerCount}
+                        🔴 {s.viewerCount}
                       </span>
                     </div>
                   </div>
@@ -228,8 +232,8 @@ export function MultiViewPreview() {
               onClick={() => setLayoutMode("stage")}
               className={`flex-1 py-1 rounded font-bold text-[11px] transition-all cursor-pointer ${
                 layoutMode === "stage"
-                  ? "bg-brand-gold text-brand-contrast shadow-sm"
-                  : "text-text-muted hover:text-text-primary"
+                  ? "bg-brand-gold text-black shadow-sm"
+                  : "text-text-muted hover:text-white"
               }`}
             >
               Stage View (3:1)
@@ -239,23 +243,25 @@ export function MultiViewPreview() {
               onClick={() => setLayoutMode("grid")}
               className={`flex-1 py-1 rounded font-bold text-[11px] transition-all cursor-pointer ${
                 layoutMode === "grid"
-                  ? "bg-brand-gold text-brand-contrast shadow-sm"
-                  : "text-text-muted hover:text-text-primary"
+                  ? "bg-brand-gold text-black shadow-sm"
+                  : "text-text-muted hover:text-white"
               }`}
             >
               Equal Grid
             </button>
           </div>
 
+          {/* Simple Visual Preview */}
           {layoutMode === "stage" ? (
             <div className="space-y-1.5">
-              <div className="p-2 rounded-lg bg-background-secondary border border-brand-gold/60 flex items-center justify-between">
+              {/* Featured Main Stage */}
+              <div className="p-2 rounded-lg bg-black/80 border border-brand-gold/60 flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] font-bold text-text-primary block">
+                  <span className="text-[11px] font-bold text-white block">
                     {activeMain.channelName}
                   </span>
                   <span className="text-[10px] text-brand-gold font-medium">
-                    Main Stage · ● {activeMain.viewerCount}
+                    Main Stage · 🔴 {activeMain.viewerCount}
                   </span>
                 </div>
                 <span className="flex items-center gap-1 text-[10px] text-live font-bold bg-live/15 px-2 py-0.5 rounded border border-live/30">
@@ -263,19 +269,20 @@ export function MultiViewPreview() {
                 </span>
               </div>
 
+              {/* Sidecar Swap Row */}
               <div className="p-2 rounded-lg bg-surface-elevated border border-border/70 flex items-center justify-between">
                 <div className="min-w-0">
-                  <span className="text-[11px] font-bold text-text-primary block truncate">
+                  <span className="text-[11px] font-bold text-white block truncate">
                     {activeSide.channelName}
                   </span>
                   <span className="text-[10px] text-text-muted">
-                    Sidecar · ● {activeSide.viewerCount}
+                    Sidecar · 🔴 {activeSide.viewerCount}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={handleSwap}
-                  className="px-2.5 py-1 rounded-md text-[10px] font-bold bg-brand-gold/20 text-brand-gold hover:bg-brand-gold hover:text-brand-contrast border border-brand-gold/40 flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+                  className="px-2.5 py-1 rounded-md text-[10px] font-bold bg-brand-gold/20 text-brand-gold hover:bg-brand-gold hover:text-black border border-brand-gold/40 flex items-center gap-1 transition-colors cursor-pointer shrink-0"
                 >
                   <ArrowLeftRight className="w-3 h-3" />
                   <span>Swap</span>
@@ -284,20 +291,20 @@ export function MultiViewPreview() {
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-1.5">
-              <div className="p-2.5 rounded-lg bg-surface-elevated border border-border/70 text-center">
-                <span className="text-[11px] font-bold text-text-primary block truncate">
+              <div className="p-2.5 rounded-lg bg-black/60 border border-border/70 text-center">
+                <span className="text-[11px] font-bold text-white block truncate">
                   {stream1.channelName}
                 </span>
                 <span className="text-[10px] text-live font-semibold">
-                  ● {stream1.viewerCount}
+                  🔴 {stream1.viewerCount}
                 </span>
               </div>
-              <div className="p-2.5 rounded-lg bg-surface-elevated border border-border/70 text-center">
-                <span className="text-[11px] font-bold text-text-primary block truncate">
+              <div className="p-2.5 rounded-lg bg-black/60 border border-border/70 text-center">
+                <span className="text-[11px] font-bold text-white block truncate">
                   {stream2.channelName}
                 </span>
                 <span className="text-[10px] text-live font-semibold">
-                  ● {stream2.viewerCount}
+                  🔴 {stream2.viewerCount}
                 </span>
               </div>
             </div>
@@ -316,26 +323,29 @@ export function MultiViewPreview() {
       icon: MonitorPlay,
       uiPreview: (
         <div className="w-full p-3 rounded-xl bg-surface-card border border-border/70 space-y-2.5">
-          <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-lg bg-background-secondary border border-border/60">
-            <div className="p-2 rounded bg-surface-card border border-border/50 text-center">
-              <span className="text-[10px] font-bold text-text-primary block truncate">
+          {/* Synchronized Screen Preview */}
+          <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-lg bg-black/80 border border-border/60">
+            <div className="p-2 rounded bg-surface-elevated/70 border border-border/50 text-center">
+              <span className="text-[10px] font-bold text-white block truncate">
                 {stream1.channelName}
               </span>
-              <span className="text-[9px] text-live font-semibold">● Live</span>
+              <span className="text-[9px] text-live font-semibold">🔴 Live</span>
             </div>
-            <div className="p-2 rounded bg-surface-card border border-border/50 text-center">
-              <span className="text-[10px] font-bold text-text-primary block truncate">
+            <div className="p-2 rounded bg-surface-elevated/70 border border-border/50 text-center">
+              <span className="text-[10px] font-bold text-white block truncate">
                 {stream2.channelName}
               </span>
-              <span className="text-[9px] text-live font-semibold">● Live</span>
+              <span className="text-[9px] text-live font-semibold">🔴 Live</span>
             </div>
           </div>
 
+          {/* Embed Status Pill */}
           <div className="px-2.5 py-1.5 rounded-lg bg-surface-elevated border border-border/60 flex items-center justify-between text-[10px]">
             <span className="text-text-secondary">Official Kick Players</span>
             <span className="text-brand-gold font-semibold">● Synced</span>
           </div>
 
+          {/* Simple Add Stream Button */}
           <button
             type="button"
             onClick={() => {
@@ -347,7 +357,7 @@ export function MultiViewPreview() {
                 resetDemo();
               }
             }}
-            className="w-full py-2 px-3 rounded-lg text-xs font-bold bg-brand-gold hover:bg-brand-orange text-brand-contrast shadow-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+            className="w-full py-2 px-3 rounded-lg text-xs font-bold bg-brand-gold hover:bg-brand-orange text-black shadow-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Add Stream ({addedIds.length}/6)</span>
@@ -368,7 +378,7 @@ export function MultiViewPreview() {
           <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
           <span>Simple Step-by-Step Guide</span>
         </div>
-        <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight mb-2 sm:mb-3">
+        <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2 sm:mb-3">
           How <span className="text-gradient">StreamView</span> Works
         </h2>
         <p className="text-xs sm:text-base text-text-secondary leading-relaxed px-2">
@@ -414,7 +424,7 @@ export function MultiViewPreview() {
                 <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted block mb-1">
                   {step.category}
                 </span>
-                <h3 className="text-sm sm:text-base font-bold text-text-primary mb-1.5 sm:mb-2">
+                <h3 className="text-sm sm:text-base font-bold text-white mb-1.5 sm:mb-2">
                   {step.title}
                 </h3>
                 <p className="text-xs text-text-secondary leading-relaxed mb-4 sm:mb-5">
@@ -434,7 +444,7 @@ export function MultiViewPreview() {
       {/* Action Banner */}
       <div className="p-4 sm:p-6 rounded-2xl bg-surface-elevated border border-border/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         <div>
-          <h4 className="text-sm sm:text-base font-bold text-text-primary">
+          <h4 className="text-sm sm:text-base font-bold text-white">
             Ready to build your Multi View?
           </h4>
           <p className="text-xs text-text-secondary mt-0.5">

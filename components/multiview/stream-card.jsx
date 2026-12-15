@@ -34,12 +34,12 @@ export function StreamCard({
 
         {/* Live Status Badge */}
         {stream.platform === "youtube" ? (
-          <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#C81E2B] text-white font-extrabold text-[10px] tracking-wider uppercase shadow-md">
+          <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#FF0000] text-white font-extrabold text-[10px] tracking-wider uppercase shadow-md">
             <span>YouTube</span>
           </div>
         ) : stream.isLive ? (
-          <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-live text-brand-contrast font-extrabold text-[10px] tracking-wider uppercase shadow-md">
-            <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+          <div className="absolute top-2 left-2 z-10 flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-live text-white font-extrabold text-[10px] tracking-wider uppercase shadow-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
             <span>LIVE</span>
           </div>
         ) : (
@@ -60,7 +60,7 @@ export function StreamCard({
         {/* Selected Indicator Badge on thumbnail */}
         {isSelected && (
           <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex items-center justify-center z-20">
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-gold text-brand-contrast font-bold text-xs tracking-wider uppercase shadow-lg">
+            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-gold text-black font-bold text-xs tracking-wider uppercase shadow-lg">
               <Check className="w-4 h-4 stroke-[3]" />
               Selected
             </span>
@@ -114,7 +114,7 @@ export function StreamCard({
             className={`flex items-center justify-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
               isSelected
                 ? "bg-brand-gold/20 text-brand-gold border border-brand-gold/50"
-                : "bg-surface-elevated text-text-primary border border-border hover:bg-brand-orange hover:text-brand-contrast hover:border-brand-orange"
+                : "bg-surface-elevated text-text-primary border border-border hover:bg-brand-orange hover:text-white hover:border-brand-orange"
             }`}
           >
             {isSelected ? (

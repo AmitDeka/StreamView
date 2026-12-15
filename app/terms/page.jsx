@@ -27,7 +27,7 @@ export default function TermsPage() {
           <FileText className="w-3.5 h-3.5" />
           <span>Legal Terms</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-text-primary tracking-tight mb-3">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
           Terms of Service
         </h1>
         <p className="text-sm sm:text-base text-text-secondary leading-relaxed">

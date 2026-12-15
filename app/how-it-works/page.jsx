@@ -44,7 +44,7 @@ export default function HowItWorksPage() {
           <span>Architecture &amp; Discovery Engine · Dedicated to Yatra RP</span>
         </div>
 
-        <h1 className="text-3xl xs:text-4xl sm:text-5xl font-extrabold tracking-tight text-text-primary mb-4 sm:mb-6 leading-tight">
+        <h1 className="text-3xl xs:text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 sm:mb-6 leading-tight">
           How Our <span className="text-gradient">Backend &amp; Discovery</span> Engine Works
         </h1>
         <p className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-2xl mx-auto">
@@ -60,7 +60,7 @@ export default function HowItWorksPage() {
               <AlertCircle className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-bold text-text-primary">
+              <h2 className="text-lg sm:text-xl font-bold text-white">
                 1. The Discovery Challenge: Platform API Limitations
               </h2>
               <span className="text-xs text-text-muted">Why standard directory search misses community creators</span>
@@ -78,7 +78,7 @@ export default function HowItWorksPage() {
                 No Native Hashtag Search Endpoint
               </h3>
               <p className="text-xs text-text-muted leading-relaxed">
-                Platform APIs do not provide a direct endpoint to query streams exclusively by hashtags like <code className="text-brand-gold bg-surface-card px-1.5 py-0.5 rounded font-mono text-[11px] border border-border/50">#yatraroleplay</code>. Instead, platforms only return broad category lists.
+                Platform APIs do not provide a direct endpoint to query streams exclusively by hashtags like <code className="text-brand-gold bg-black/40 px-1 py-0.5 rounded font-mono text-[11px]">#yatraroleplay</code>. Instead, platforms only return broad category lists.
               </p>
             </div>
 
@@ -100,7 +100,7 @@ export default function HowItWorksPage() {
             <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-gold">
               The Dual Engine Solution
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-text-primary mt-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
               2. How StreamView Discovers Every Creator
             </h2>
             <p className="text-xs sm:text-sm text-text-secondary mt-2">
@@ -116,7 +116,7 @@ export default function HowItWorksPage() {
                   <Zap className="w-3.5 h-3.5" />
                   Engine A: Instant Real-Time Lookup
                 </div>
-                <h3 className="text-lg font-bold text-text-primary mb-2">
+                <h3 className="text-lg font-bold text-white mb-2">
                   Direct Channel Query &amp; Local Memory
                 </h3>
                 <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-4">
@@ -151,7 +151,7 @@ export default function HowItWorksPage() {
                   <Bot className="w-3.5 h-3.5" />
                   Engine B: Automated GitHub Actions Crawler
                 </div>
-                <h3 className="text-lg font-bold text-text-primary mb-2">
+                <h3 className="text-lg font-bold text-white mb-2">
                   Continuous Background Indexing
                 </h3>
                 <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-4">
@@ -188,7 +188,7 @@ export default function HowItWorksPage() {
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-bold text-text-primary">
+              <h2 className="text-lg sm:text-xl font-bold text-white">
                 3. Smart Verification &amp; Server Isolation
               </h2>
               <span className="text-xs text-text-muted">Keeping the #yatraroleplay feed 100% authentic</span>
@@ -201,7 +201,7 @@ export default function HowItWorksPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
             <div className="p-4 rounded-xl bg-surface-elevated border border-border/60">
-              <h3 className="text-xs font-bold text-text-primary mb-1.5 flex items-center gap-1.5">
+              <h3 className="text-xs font-bold text-white mb-1.5 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-live animate-pulse"></span>
                 Strict Live Status Only
               </h3>
@@ -211,7 +211,7 @@ export default function HowItWorksPage() {
             </div>
 
             <div className="p-4 rounded-xl bg-surface-elevated border border-border/60">
-              <h3 className="text-xs font-bold text-text-primary mb-1.5 flex items-center gap-1.5">
+              <h3 className="text-xs font-bold text-white mb-1.5 flex items-center gap-1.5">
                 <Filter className="w-3.5 h-3.5 text-brand-gold" />
                 Dynamic Server Isolation
               </h3>
@@ -221,7 +221,7 @@ export default function HowItWorksPage() {
             </div>
 
             <div className="p-4 rounded-xl bg-surface-elevated border border-border/60">
-              <h3 className="text-xs font-bold text-text-primary mb-1.5 flex items-center gap-1.5">
+              <h3 className="text-xs font-bold text-white mb-1.5 flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5 text-brand-orange" />
                 Roleplay Keyword Check
               </h3>
@@ -239,7 +239,7 @@ export default function HowItWorksPage() {
               <Radio className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-bold text-text-primary">
+              <h2 className="text-lg sm:text-xl font-bold text-white">
                 4. Streamer Guide: How to Guarantee Instant Discovery
               </h2>
               <span className="text-xs text-text-muted">Best practices for Yatra Roleplay broadcasters</span>
@@ -251,40 +251,40 @@ export default function HowItWorksPage() {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-xl bg-surface-card border border-border/70 flex flex-col justify-between">
+            <div className="p-4 rounded-xl bg-black/40 border border-border/70 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold text-brand-gold font-mono">STEP 01</span>
-                <h3 className="text-sm font-bold text-text-primary mt-1 mb-2">Tag Your Broadcast</h3>
+                <h3 className="text-sm font-bold text-white mt-1 mb-2">Tag Your Broadcast</h3>
                 <p className="text-[11px] text-text-muted leading-relaxed">
                   Include <code className="text-brand-gold font-mono">#yatraroleplay</code>, <code className="text-brand-gold font-mono">#yatrarp</code>, or <code className="text-brand-gold font-mono">Yatra RP</code> in your stream title or tags.
                 </p>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-surface-card border border-border/70 flex flex-col justify-between">
+            <div className="p-4 rounded-xl bg-black/40 border border-border/70 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold text-brand-orange font-mono">STEP 02</span>
-                <h3 className="text-sm font-bold text-text-primary mt-1 mb-2">Set Category to GTA V</h3>
+                <h3 className="text-sm font-bold text-white mt-1 mb-2">Set Category to GTA V</h3>
                 <p className="text-[11px] text-text-muted leading-relaxed">
                   Ensure your stream category is set to <strong className="text-text-primary">Grand Theft Auto V</strong> on your Kick creator dashboard.
                 </p>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-surface-card border border-border/70 flex flex-col justify-between">
+            <div className="p-4 rounded-xl bg-black/40 border border-border/70 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold text-brand-gold font-mono">STEP 03</span>
-                <h3 className="text-sm font-bold text-text-primary mt-1 mb-2">Broadcast Language</h3>
+                <h3 className="text-sm font-bold text-white mt-1 mb-2">Broadcast Language</h3>
                 <p className="text-[11px] text-text-muted leading-relaxed">
                   Set your broadcast language to <strong className="text-text-primary">Hindi</strong> or <strong className="text-text-primary">English</strong> so regional discovery crawlers index you immediately.
                 </p>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-surface-card border border-border/70 flex flex-col justify-between">
+            <div className="p-4 rounded-xl bg-black/40 border border-border/70 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold text-live font-mono">STEP 04</span>
-                <h3 className="text-sm font-bold text-text-primary mt-1 mb-2">Search Once</h3>
+                <h3 className="text-sm font-bold text-white mt-1 mb-2">Search Once</h3>
                 <p className="text-[11px] text-text-muted leading-relaxed">
                   Search your Kick username once in StreamView to instantly register your handle into community memory.
                 </p>
@@ -300,7 +300,7 @@ export default function HowItWorksPage() {
               <Server className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg sm:text-xl font-bold text-text-primary">
+              <h2 className="text-lg sm:text-xl font-bold text-white">
                 5. Player Integrity, Performance &amp; Creator Revenue
               </h2>
               <span className="text-xs text-text-muted">Zero proxying, full official metric credit</span>
@@ -321,7 +321,7 @@ export default function HowItWorksPage() {
 
         {/* Bottom Call to Action */}
         <div className="p-8 rounded-3xl bg-gradient-to-r from-surface-elevated via-surface-card to-surface-elevated border border-brand-gold/40 text-center space-y-4 shadow-2xl">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-text-primary">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
             Experience Multi View in Action
           </h2>
           <p className="text-xs sm:text-sm text-text-secondary max-w-xl mx-auto">

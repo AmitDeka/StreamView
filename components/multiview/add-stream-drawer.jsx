@@ -251,7 +251,7 @@ export function AddStreamDrawer() {
             type="button"
             onClick={closeDrawer}
             aria-label="Close drawer"
-            className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-surface-hover transition-colors"
+            className="p-1.5 rounded-lg text-text-muted hover:text-white hover:bg-surface-hover transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -300,7 +300,7 @@ export function AddStreamDrawer() {
                   <Sparkles className="w-3.5 h-3.5 shrink-0 text-brand-gold animate-pulse" />
                   <span className="truncate">
                     Auto-filtering by first streamer&apos;s hashtag:{" "}
-                    <strong className="font-bold text-text-primary font-mono bg-surface-card px-1.5 py-0.5 rounded border border-brand-orange/30">
+                    <strong className="font-bold text-white font-mono bg-black/40 px-1.5 py-0.5 rounded border border-brand-orange/30">
                       {activeFilter}
                     </strong>
                   </span>
@@ -330,8 +330,8 @@ export function AddStreamDrawer() {
                       }}
                       className={`text-xs px-2.5 py-1 rounded-md font-medium transition-all shrink-0 ${
                         activeFilter === ""
-                          ? "bg-brand-gold text-brand-contrast font-bold shadow-sm"
-                          : "bg-surface-elevated text-text-secondary hover:text-text-primary border border-border/60"
+                          ? "bg-brand-gold text-black font-bold shadow-sm"
+                          : "bg-surface-elevated text-text-secondary hover:text-white border border-border/60"
                       }`}
                     >
                       All Related
@@ -351,7 +351,7 @@ export function AddStreamDrawer() {
                           }}
                           className={`flex items-center gap-1 text-xs px-2.5 py-1 rounded-md font-medium transition-all shrink-0 ${
                             isChipActive
-                              ? "bg-brand-orange text-brand-contrast font-bold shadow-sm ring-1 ring-brand-gold/60"
+                              ? "bg-brand-orange text-white font-bold shadow-sm ring-1 ring-brand-gold/60"
                               : "bg-surface-elevated text-text-primary hover:border-brand-orange/50 border border-border/70"
                           }`}
                         >
@@ -391,7 +391,7 @@ export function AddStreamDrawer() {
                   setSearchQuery("");
                   setLimit(20);
                 }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-text-muted hover:text-text-primary rounded-md transition-colors"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-text-muted hover:text-white rounded-md transition-colors"
                 aria-label="Clear search"
               >
                 <X className="w-3.5 h-3.5" />
@@ -428,7 +428,7 @@ export function AddStreamDrawer() {
                     alt={ytStream.title}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#C81E2B] text-white font-extrabold text-[9px] uppercase shadow-md">
+                  <div className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#FF0000] text-white font-extrabold text-[9px] uppercase shadow-md">
                     YouTube
                   </div>
                 </div>
@@ -452,7 +452,7 @@ export function AddStreamDrawer() {
                     closeDrawer();
                   }
                 }}
-                className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#C81E2B] hover:bg-[#A61722] text-white text-xs font-bold transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#FF0000] hover:bg-[#CC0000] text-white text-xs font-bold transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Plus className="w-4 h-4 stroke-[3]" />
                 <span>{isFull ? "Multi View is Full (Max 6)" : "Add YouTube Stream to Grid"}</span>
@@ -462,7 +462,7 @@ export function AddStreamDrawer() {
 
           {/* YouTube Resolve Error */}
           {ytError && isYouTubeInput(searchQuery) && (
-            <div className="p-3 rounded-xl bg-surface-card border border-brand-red/50 text-xs text-brand-red">
+            <div className="p-3 rounded-xl bg-surface-card border border-red-500/40 text-xs text-red-400">
               {ytError}
             </div>
           )}
@@ -500,8 +500,8 @@ export function AddStreamDrawer() {
                   }}
                   className={`text-[11px] px-2.5 py-0.5 rounded-full transition-colors cursor-pointer shrink-0 ${
                     isActive
-                      ? "bg-brand-orange text-brand-contrast font-semibold shadow-sm"
-                      : "bg-surface-card hover:bg-surface-hover text-text-secondary hover:text-text-primary border border-border/70 hover:border-brand-gold/50"
+                      ? "bg-brand-orange text-white font-semibold shadow-sm"
+                      : "bg-surface-card hover:bg-surface-hover text-text-secondary hover:text-white border border-border/70 hover:border-brand-gold/50"
                   }`}
                 >
                   {tag}
@@ -550,7 +550,7 @@ export function AddStreamDrawer() {
                         setActiveFilter("");
                         setLimit(20);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-gold text-brand-contrast text-xs font-bold hover:opacity-90 transition-all shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-brand-gold text-black text-xs font-bold hover:bg-brand-gold/90 transition-all shadow-sm"
                     >
                       Show All Related Streams
                     </button>
@@ -634,7 +634,7 @@ export function AddStreamDrawer() {
             <button
               type="button"
               onClick={closeDrawer}
-              className="px-3.5 sm:px-4 py-2 rounded-lg text-xs font-semibold text-text-secondary hover:text-text-primary hover:bg-surface-hover border border-border/60 transition-colors"
+              className="px-3.5 sm:px-4 py-2 rounded-lg text-xs font-semibold text-text-secondary hover:text-white hover:bg-surface-hover border border-border/60 transition-colors"
             >
               Cancel
             </button>

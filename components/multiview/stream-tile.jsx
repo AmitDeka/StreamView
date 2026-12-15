@@ -56,7 +56,7 @@ export function StreamTile({ stream, isSolo = false }) {
             {stream.channelName}
           </span>
           {stream.platform === "youtube" && (
-            <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#C81E2B] text-white shrink-0">
+            <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#FF0000] text-white shrink-0">
               YT
             </span>
           )}
@@ -76,7 +76,7 @@ export function StreamTile({ stream, isSolo = false }) {
               }
               className={`flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                 isAudioActive
-                  ? "bg-brand-gold text-brand-contrast shadow-sm"
+                  ? "bg-brand-gold text-black shadow-sm"
                   : "bg-surface-card hover:bg-surface-elevated text-text-muted hover:text-brand-gold border border-border/70 hover:border-brand-gold/40"
               }`}
             >
@@ -105,7 +105,7 @@ export function StreamTile({ stream, isSolo = false }) {
             rel="noopener noreferrer"
             title={stream.platform === "youtube" ? "Open on YouTube" : "Open on Kick"}
             aria-label={stream.platform === "youtube" ? "Open on YouTube" : "Open on Kick"}
-            className="p-1.5 sm:p-1 rounded-md text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors flex items-center justify-center"
+            className="p-1.5 sm:p-1 rounded-md text-text-secondary hover:text-white hover:bg-surface-hover transition-colors flex items-center justify-center"
           >
             <ExternalLink className="w-3.5 h-3.5" />
           </a>

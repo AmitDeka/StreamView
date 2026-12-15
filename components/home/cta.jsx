@@ -8,7 +8,7 @@ export function HomeCTA() {
         {/* Ambient glow */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-brand-orange/10 blur-[90px] rounded-full pointer-events-none"></div>
 
-        <h2 className="text-xl xs:text-2xl sm:text-4xl font-extrabold text-text-primary mb-2.5 sm:mb-4">
+        <h2 className="text-xl xs:text-2xl sm:text-4xl font-extrabold text-white mb-2.5 sm:mb-4">
           Ready to watch more?
         </h2>
         <p className="text-text-secondary text-xs sm:text-base max-w-lg mx-auto mb-6 sm:mb-8 px-2">
